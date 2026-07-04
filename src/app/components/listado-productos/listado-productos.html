@@ -1,0 +1,20 @@
+@if (productos().length === 0) {
+  <p class="sin-resultados">Sin piezas para esa búsqueda. Prueba otra categoría o nombre.</p>
+} @else {
+  <div class="grid">
+    @for (p of productos(); track p.id) {
+      <article class="card">
+        <div class="card-img">
+          <img [src]="p.imagen" [alt]="p.nombre" (error)="onImgError($event)" loading="lazy" />
+          <span class="tag">Drop</span>
+        </div>
+        <div class="card-top">
+          <span class="marca">{{ p.categoriaNombre }}</span>
+          <span class="precio">{{ p.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}</span>
+        </div>
+        <h3 class="nombre">{{ p.nombre }}</h3>
+        <p class="desc">{{ p.descripcion }}</p>
+      </article>
+    }
+  </div>
+}

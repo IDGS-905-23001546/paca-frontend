@@ -1,0 +1,28 @@
+<div class="buscador">
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input
+      type="text"
+      placeholder="Buscar por nombre…"
+      [value]="termino()"
+      (input)="onInput($event)"
+    />
+  </div>
+
+  <div class="categorias">
+    <button
+      class="filtro"
+      [class.activo]="categoriaSeleccionada() === 0"
+      (click)="seleccionarCategoria(0)">
+      Todas
+    </button>
+    @for (cat of categorias(); track cat.id) {
+      <button
+        class="filtro"
+        [class.activo]="categoriaSeleccionada() === cat.id"
+        (click)="seleccionarCategoria(cat.id)">
+        {{ cat.nombre }}
+      </button>
+    }
+  </div>
+</div>

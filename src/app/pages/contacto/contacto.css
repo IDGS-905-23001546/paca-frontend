@@ -1,0 +1,91 @@
+.contacto {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  padding: 4rem 2.5rem 5rem;
+  align-items: start;
+}
+
+.contacto-titulo {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  text-transform: uppercase;
+  margin: 0.9rem 0 1.5rem;
+  line-height: 0.9;
+}
+.contacto-titulo .acento { text-transform: none; }
+
+.contacto-lead {
+  color: var(--muted-2);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 32rem;
+  margin: 0 0 2.5rem;
+}
+
+.contacto-datos { list-style: none; padding: 0; margin: 0; }
+.contacto-datos li {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+.contacto-datos li span {
+  min-width: 6.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 0.15rem;
+}
+
+/* Formulario */
+.contacto-form {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 2.5rem;
+}
+.contacto-form label { display: block; margin-bottom: 1.5rem; }
+.contacto-form label span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #a29d92;
+  margin-bottom: 0.6rem;
+}
+.contacto-form input,
+.contacto-form textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid rgba(255,255,255,0.25);
+  padding: 0.6rem 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  resize: vertical;
+}
+.contacto-form input:focus,
+.contacto-form textarea:focus {
+  outline: none;
+  border-bottom-color: var(--red);
+}
+.contacto-form .btn { width: 100%; justify-content: center; margin-top: 0.5rem; background: var(--red); border-color: var(--red); color: #fff; }
+.contacto-form .btn:hover { background: transparent; color: #fff; }
+
+.alerta-exito {
+  background: rgba(210, 16, 39, 0.15);
+  border: 1px solid var(--red);
+  color: #fff;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 820px) {
+  .contacto { grid-template-columns: 1fr; gap: 2.5rem; }
+}

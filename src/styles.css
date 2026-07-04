@@ -1,0 +1,98 @@
+/* ============================================================
+   PACA/USA — Sistema de diseño editorial
+   Paleta: crema · tinta (casi negro) · rojo acento
+   ============================================================ */
+:root {
+  --cream: #f2ece1;
+  --cream-2: #ece4d6;
+  --paper: #f7f3ea;
+  --ink: #100f0d;
+  --ink-2: #1b1a17;
+  --red: #d21027;
+  --muted: #8b857a;
+  --muted-2: #6f6a60;
+  --line: rgba(16, 15, 13, 0.14);
+  --line-soft: rgba(16, 15, 13, 0.08);
+
+  --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-display);
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: 100%; }
+
+/* Palabra de acento roja en cursiva serif (estilo editorial) */
+.acento {
+  color: var(--red);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Etiqueta pequeña tipo "kicker" */
+.kicker {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* Botón editorial (bloque negro) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: 1px solid var(--ink);
+  padding: 0.85rem 1.6rem;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: transparent; color: var(--ink); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-ghost:hover { background: var(--ink); color: var(--cream); }
+
+/* Contenedor centrado */
+.wrap {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 2.5rem;
+}
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 1.25rem; }
+}

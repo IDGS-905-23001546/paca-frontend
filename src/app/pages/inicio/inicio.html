@@ -1,0 +1,111 @@
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-texto">
+      <span class="kicker">Issue 014 · Vintage Americana</span>
+      <h1 class="hero-titulo">
+        ROPA<br />
+        <span class="acento">Ameri</span><br />
+        CANA
+      </h1>
+      <p class="hero-desc">
+        Cada prenda es única. Cazada en thrift stores de los EE.UU.,
+        curada con obsesión, lista para tener una segunda vida en tu clóset.
+      </p>
+      <div class="hero-botones">
+        <a routerLink="/productos" class="btn">Ver catálogo →</a>
+        <a routerLink="/contacto" class="btn btn-ghost">Contacto</a>
+      </div>
+    </div>
+
+    <figure class="hero-foto">
+      <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=900"
+           alt="Editorial de ropa americana vintage" (error)="onImgError($event)" />
+      <figcaption class="hero-cap-top">
+        <span>Editorial</span><span>FW 2024</span>
+      </figcaption>
+      <figcaption class="hero-cap-bottom">El regreso del denim crudo</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ MARQUESINA DE MARCAS ============ -->
+<div class="marquee">
+  <div class="marquee-track">
+    @for (m of marcasLoop; track $index) {
+      <span class="marca">{{ m }}</span>
+      <span class="punto">·</span>
+    }
+  </div>
+</div>
+
+<!-- ============ MANIFIESTO (banda negra numerada) ============ -->
+<section class="manifiesto">
+  <div class="wrap">
+    <h2 class="manifiesto-titulo">POR QUÉ PACA<span class="acento-blanco">/</span>USA</h2>
+    <div class="valores">
+      <article class="valor">
+        <span class="valor-num">01</span>
+        <h3>Prendas únicas</h3>
+        <p>Cada pieza es irrepetible, seleccionada a mano de pacas americanas. Una sola unidad por prenda.</p>
+      </article>
+      <article class="valor">
+        <span class="valor-num">02</span>
+        <h3>100% importado</h3>
+        <p>Ropa original de marcas americanas: Levi's, Champion, Ralph Lauren, Dickies y más.</p>
+      </article>
+      <article class="valor">
+        <span class="valor-num">03</span>
+        <h3>Precio de paca</h3>
+        <p>Calidad premium a precios reales. Ahorra mientras luces increíble, sin intermediarios.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIEZAS DESTACADAS ============ -->
+<section class="destacados wrap">
+  <header class="sec-header">
+    <div>
+      <span class="kicker">Selección de la casa</span>
+      <h2 class="sec-titulo">PIEZAS DESTACADAS</h2>
+    </div>
+    <p class="sec-nota">Una pieza, un dueño. Stock limitado de verdad — sin reposiciones.</p>
+  </header>
+
+  <div class="destacados-grid">
+    @for (p of destacados(); track p.id) {
+      <a routerLink="/productos" class="pieza">
+        <div class="pieza-img">
+          <img [src]="p.imagen" [alt]="p.nombre" (error)="onImgError($event)" />
+          <span class="pieza-tag">Drop</span>
+        </div>
+        <div class="pieza-info">
+          <span class="pieza-marca">{{ p.categoriaNombre }}</span>
+          <span class="pieza-precio">{{ p.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}</span>
+        </div>
+        <h3 class="pieza-nombre">{{ p.nombre }}</h3>
+      </a>
+    }
+  </div>
+
+  <div class="destacados-cta">
+    <a routerLink="/productos" class="btn btn-ghost">Ver toda la tienda →</a>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="news">
+  <div class="wrap news-inner">
+    <span class="kicker">Newsletter privada</span>
+    <h2 class="news-titulo">ACCESO ANTICIPADO<br /><span class="acento">a cada drop.</span></h2>
+    <p class="news-desc">Suscríbete y recibe el catálogo antes que el resto. Una pieza, un correo, sin spam.</p>
+    <form class="news-form" (ngSubmit)="suscribir()">
+      <input type="email" name="email" [(ngModel)]="email" placeholder="tu@email.com" required />
+      <button type="submit" class="btn">Suscribir →</button>
+    </form>
+    @if (suscrito()) {
+      <p class="news-ok">✓ ¡Listo! Te avisamos en el próximo drop.</p>
+    }
+  </div>
+</section>

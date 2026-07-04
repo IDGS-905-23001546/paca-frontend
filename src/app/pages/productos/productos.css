@@ -1,0 +1,23 @@
+.galeria { padding: 3.5rem 2.5rem 5rem; }
+
+.galeria-header { margin-bottom: 2.5rem; }
+.galeria-titulo {
+  font-size: clamp(2.8rem, 9vw, 6.5rem);
+  text-transform: uppercase;
+  margin: 0.8rem 0 0.6rem;
+  line-height: 0.9;
+}
+.galeria-titulo .acento { text-transform: none; }
+.galeria-sub {
+  color: var(--muted-2);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.cargando {
+  text-align: center;
+  padding: 4rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}

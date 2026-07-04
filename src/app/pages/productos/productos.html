@@ -1,0 +1,23 @@
+<section class="galeria wrap">
+  <header class="galeria-header">
+    <span class="kicker">Catálogo</span>
+    <h1 class="galeria-titulo">TODA LA <span class="acento">tienda</span></h1>
+    @if (!cargando()) {
+      <p class="galeria-sub">{{ productosFiltrados().length }} piezas disponibles · Una sola unidad por prenda</p>
+    }
+  </header>
+
+  <!-- Buscador + filtro de categorías -->
+  <app-buscador
+    [categorias]="categorias()"
+    [(termino)]="termino"
+    [(categoriaSeleccionada)]="categoriaSeleccionada"
+  />
+
+  <!-- Listado / grid de productos -->
+  @if (cargando()) {
+    <p class="cargando">Cargando catálogo…</p>
+  } @else {
+    <app-listado-productos [productos]="productosFiltrados()" />
+  }
+</section>

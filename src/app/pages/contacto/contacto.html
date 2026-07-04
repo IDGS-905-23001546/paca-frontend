@@ -1,0 +1,35 @@
+<section class="contacto wrap">
+  <div class="contacto-info">
+    <span class="kicker">Historia · Contacto</span>
+    <h1 class="contacto-titulo">HABLEMOS DE <span class="acento">ropa.</span></h1>
+    <p class="contacto-lead">
+      ¿Buscas una pieza en específico? ¿Dudas de tallas o envíos?
+      Escríbenos — cada prenda es única y con gusto te ayudamos a encontrar la tuya.
+    </p>
+    <ul class="contacto-datos">
+      <li><span>Correo</span> contacto&#64;pacausa.com</li>
+      <li><span>Teléfono</span> 477 908 73 23</li>
+      <li><span>Local</span> León, Guanajuato · México</li>
+      <li><span>Horario</span> Lun a Sáb · 10:00 – 20:00</li>
+    </ul>
+  </div>
+
+  <form class="contacto-form" (ngSubmit)="enviar()">
+    @if (enviado()) {
+      <div class="alerta-exito">✓ ¡Gracias! Tu mensaje fue enviado.</div>
+    }
+    <label>
+      <span>Nombre</span>
+      <input type="text" name="nombre" [(ngModel)]="nombre" required />
+    </label>
+    <label>
+      <span>Correo</span>
+      <input type="email" name="correo" [(ngModel)]="correo" required />
+    </label>
+    <label>
+      <span>Mensaje</span>
+      <textarea name="mensaje" rows="5" [(ngModel)]="mensaje" required></textarea>
+    </label>
+    <button type="submit" class="btn">Enviar mensaje →</button>
+  </form>
+</section>
